@@ -32,6 +32,13 @@ return [
             'language' => 'PHP',
         ],
         [
+            'name' => 'clayframe',
+            'url' => 'https://github.com/milon/clayframe',
+            'meta' => 'App',
+            'description' => 'Offline stop-motion studio in the browser — shoot with a webcam and onion skinning, or turn a folder of images into an animation.',
+            'language' => 'JavaScript',
+        ],
+        [
             'name' => 'setu',
             'url' => 'https://github.com/milon/setu',
             'meta' => 'npm',
