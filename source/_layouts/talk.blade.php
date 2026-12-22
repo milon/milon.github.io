@@ -11,6 +11,12 @@
             <h1 style="view-transition-name: talk-{{ $page->getFilename() }}">{{ $page->title }}</h1>
             <p class="article-meta">
                 <span>{{ $page->formattedDate($page->date) }}</span>
+                @php
+                    $talkPlace = trim(implode(' · ', array_filter([(string) $page->event, (string) $page->venue])));
+                @endphp
+                @if ($talkPlace !== '')
+                    <span>{{ $talkPlace }}</span>
+                @endif
             </p>
         </div>
 

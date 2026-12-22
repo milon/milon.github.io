@@ -51,6 +51,7 @@ return [
     'urlRedirects' => require_once(__DIR__ . '/redirects.php'),
     'openSource' => require __DIR__ . '/data/open-source.php',
     'contact' => require __DIR__ . '/data/contact.php',
+    'cv' => require __DIR__ . '/data/cv.php',
     'formattedDate' => function ($page, $date, $withDay = true) {
         if ($date instanceof DateTimeInterface) {
             $timestamp = $date->getTimestamp();

@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: Why you should consider statically generated site for your next website?
 date: '2021-07-10'
+event: PHP meetup
+venue: Online · Berlin
 gist: I presented this on an audiance for an online PHP meetup in Berlin.
 section: content
 syntaxHighlight: false

@@ -176,6 +176,10 @@ class JsonLd
             'publisher' => ['@id' => $personId],
             'image' => static::shareImage($page, 'talks'),
             'inLanguage' => static::language($page),
+            'contentLocation' => trim((string) ($page->venue ?? '')) !== ''
+                ? ['@type' => 'Place', 'name' => trim((string) $page->venue)]
+                : null,
+            'about' => trim((string) ($page->event ?? '')) !== '' ? trim((string) $page->event) : null,
         ];
     }
 

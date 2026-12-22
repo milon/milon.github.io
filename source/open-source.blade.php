@@ -1,6 +1,6 @@
 ---
 title: Open Source
-gist: PHP packages on Packagist, led by a barcode library with over 15 million downloads.
+gist: PHP packages on Packagist, led by a barcode library with millions of downloads.
 ---
 
 @extends('_layouts.master')
@@ -8,7 +8,7 @@ gist: PHP packages on Packagist, led by a barcode library with over 15 million d
 @section('meta')
     @include('_layouts._partials._index_meta', [
         'image' => 'open-source',
-        'description' => "Open-source packages by Nuruzzaman Milon — including milon/barcode with over 15 million downloads.",
+        'description' => "Open-source packages by Nuruzzaman Milon — including milon/barcode with " . ($page->barcodeStats['downloadsTotalLabel'] ?? '15M+') . " downloads.",
     ])
 @endsection
 

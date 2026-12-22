@@ -32,6 +32,12 @@ pagination:
                             <span>
                                 <span class="index-title" style="view-transition-name: talk-{{ $talk->getFilename() }}">{{ $talk->title }}</span>
                                 <span class="index-gist">{{ $talk->gist }}</span>
+                                @php
+                                    $talkPlace = trim(implode(' · ', array_filter([(string) $talk->event, (string) $talk->venue])));
+                                @endphp
+                                @if ($talkPlace !== '')
+                                    <span class="index-meta">{{ $talkPlace }}</span>
+                                @endif
                             </span>
                             <span class="index-date">{{ $talk->formattedDate($talk->date) }}</span>
                         </a>

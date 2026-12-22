@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: 'The Second Half of Software Engineering: Surviving Production at Scale'
 date: '2026-12-20'
+event: ICEFronT 2026
+venue: MBSTU
 gist: ICEFronT 2026 keynote at MBSTU — shipping is the easy part; surviving production at scale is the hard part.
 section: content
 syntaxHighlight: false

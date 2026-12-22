@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: Telenor Health - Tonic Application Architecture
 date: '2018-03-29'
+event: Telenor Health tech talk
+venue: Dhaka
 gist: I presented this on an internal session to all the team members of Telenor Health including developers, dev ops, QA and all.
 section: content
 syntaxHighlight: false

@@ -24,7 +24,7 @@ class GenerateIndex
         $data = $posts
             ->merge($talks)
             ->merge($categories)
-            ->merge($this->staticRecords())
+            ->merge($this->staticRecords($jigsaw))
             ->values();
 
         file_put_contents(
@@ -35,9 +35,19 @@ class GenerateIndex
 
     private function recordFromPage(PageVariable $page, string $type): array
     {
+        $gist = trim((string) ($page->gist ?? ''));
+        $place = trim(implode(' · ', array_filter([
+            trim((string) ($page->event ?? '')),
+            trim((string) ($page->venue ?? '')),
+        ])));
+
+        if ($place !== '' && ! str_contains($gist, $place)) {
+            $gist = trim($gist . ' ' . $place);
+        }
+
         return $this->record(
             title: (string) $page->title,
-            gist: (string) ($page->gist ?? ''),
+            gist: $gist,
             categories: $page->getCategories(),
             link: $this->pathFromPage($page),
             type: $type,
@@ -61,8 +71,11 @@ class GenerateIndex
         );
     }
 
-    private function staticRecords(): array
+    private function staticRecords(Jigsaw $jigsaw): array
     {
+        $stats = $jigsaw->getConfig('barcodeStats') ?? [];
+        $downloads = $stats['downloadsTotalLabel'] ?? '15M+';
+
         return [
             $this->record(
                 title: 'Nuruzzaman Milon',
@@ -111,7 +124,7 @@ class GenerateIndex
             ),
             $this->record(
                 title: 'Open Source',
-                gist: 'PHP packages on Packagist, led by milon/barcode with over 15 million downloads.',
+                gist: 'PHP packages on Packagist, led by milon/barcode with ' . $downloads . ' downloads.',
                 categories: [],
                 link: '/open-source',
                 type: 'page',
@@ -120,7 +133,7 @@ class GenerateIndex
             ),
             $this->record(
                 title: 'milon/barcode',
-                gist: 'Barcode generation for Laravel and plain PHP — SVG, HTML, PNG, and JPEG from TCPDF engines. Over 15 million Packagist downloads.',
+                gist: 'Barcode generation for Laravel and plain PHP — SVG, HTML, PNG, and JPEG from TCPDF engines. ' . $downloads . ' Packagist downloads.',
                 categories: ['open-source', 'php', 'laravel'],
                 link: 'https://github.com/milon/barcode',
                 type: 'package',

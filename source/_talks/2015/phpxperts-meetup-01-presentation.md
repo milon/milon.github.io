@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: phpXperts Meetup-01 Presentation
 date: '2015-06-01'
+event: phpXperts Meetup-01
+venue: HubDhaka
 gist: My presentation slides of phpXperts meetup held at HubDhaka.
 section: content
 syntaxHighlight: false

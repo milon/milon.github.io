@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: Laravel Bangladesh Meetup 1.0 Presentation
 date: '2017-11-20'
+event: Laravel Bangladesh Meetup 1.0
+venue: WUB, Panthapath
 gist: My presentation slides on 1st ever Laravel meetup of Bangladesh.
 section: content
 syntaxHighlight: false

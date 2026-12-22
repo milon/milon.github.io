@@ -179,11 +179,24 @@
 }
 
 @media print {
+    @page {
+        size: A4;
+        margin: 12mm 14mm;
+    }
+
+    html,
+    body {
+        background: #fff !important;
+        color: #111;
+    }
+
     .topbar,
     #footer,
     .cv-actions,
     .theme-toggle,
-    .search-trigger {
+    .search-trigger,
+    .skip-link,
+    .page-head {
         display: none !important;
     }
 
@@ -193,14 +206,118 @@
         padding: 0;
     }
 
-    .page-head {
+    .cv {
+        padding: 0;
+    }
+
+    .cv-identity {
+        padding: 0 0 10px;
+        margin-bottom: 0;
+    }
+
+    .cv-name {
+        font-size: 22px;
+    }
+
+    .cv-location {
+        margin-top: 4px;
+        font-size: 12px;
+    }
+
+    .cv-links {
+        margin-top: 8px;
+        gap: 4px 12px;
+        font-size: 10.5px;
+    }
+
+    .section {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 11px 0;
+        break-inside: auto;
+    }
+
+    .section-label {
         padding-top: 0;
     }
 
-    .cv-org + .cv-org,
+    .cv-org + .cv-org {
+        margin-top: 12px;
+        padding-top: 10px;
+        break-inside: auto;
+    }
+
+    .cv-org-head {
+        margin-bottom: 6px;
+    }
+
+    .cv-org-name {
+        font-size: 14px;
+    }
+
+    .cv-role + .cv-role {
+        margin-top: 8px;
+    }
+
+    .cv-org,
+    .cv-org-head,
     .cv-role,
-    .section {
+    .cv-role-head,
+    .spec-row {
         break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .cv-org-head,
+    .cv-role-head {
+        break-after: avoid;
+        page-break-after: avoid;
+        flex-wrap: nowrap;
+    }
+
+    .cv-role-head {
+        margin-bottom: 4px;
+    }
+
+    .cv-role-title {
+        font-size: 12.5px;
+    }
+
+    .cv-role-dates,
+    .cv-org-place {
+        font-size: 10.5px;
+    }
+
+    .cv-meta {
+        margin: 0 0 4px;
+        font-size: 11px;
+    }
+
+    .cv-bullets li {
+        margin: 0 0 3px;
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .section-body p.cv-tech {
+        margin: 4px 0 0;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .spec-row {
+        padding: 6px 0;
+        gap: 4px 16px;
+    }
+
+    .spec-key,
+    .spec-val,
+    .spec-line {
+        font-size: 11px;
+    }
+
+    .spec-line + .spec-line {
+        margin-top: 3px;
     }
 
     a[href]::after {

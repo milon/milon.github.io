@@ -28,7 +28,7 @@ class GenerateOgImages
         ],
         'open-source' => [
             's' => 'Open Source',
-            't' => 'PHP packages with *over 15 million downloads.*',
+            't' => 'PHP packages with *millions of downloads.*',
         ],
         'cv' => [
             's' => 'CV',

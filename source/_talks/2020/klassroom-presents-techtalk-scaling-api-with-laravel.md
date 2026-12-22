@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: 'Klassroom presents the Techtalk: Scaling API with Laravel'
 date: '2020-05-09'
+event: Klassroom Techtalk
+venue: Online
 gist: I was interviewed by Sumon Molla Selim on his web podcast about APIs and how to create them with Laravel.
 section: content
 syntaxHighlight: false

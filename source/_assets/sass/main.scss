@@ -821,6 +821,15 @@ html:has(.search-dialog[open]) {
     max-width: 62ch;
 }
 
+.index-meta {
+    display: block;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-4);
+    margin: 6px 0 0;
+}
+
 .index-date {
     font-family: var(--mono-font);
     font-size: 12px;
@@ -1084,6 +1093,15 @@ pre code {
 
 .mermaid-wrap .mermaid {
     margin: 0;
+}
+
+.mermaid-wrap .mermaid-fallback {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    overflow-x: auto;
 }
 
 .mermaid-wrap svg {

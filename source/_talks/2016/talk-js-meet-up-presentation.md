@@ -2,6 +2,8 @@
 extends: _layouts.talk
 title: Talk.js meet up presentation
 date: '2016-04-17'
+event: Talk.js meetup
+venue: Dhaka
 gist: My presentation slides of Talk.js meetup.
 section: content
 syntaxHighlight: false

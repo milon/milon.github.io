@@ -29,7 +29,7 @@ title: Nuruzzaman Milon
         <section class="section">
             <h2 class="section-label">01 — Recently</h2>
             <div class="section-body">
-                <p>At Punt I took the backend API suite to 16k concurrent users and cut redemption fraud by 38%. Before that I shipped gift-card systems at Amazon and network inventory for FlixBus across 38 countries. I also wrote <a href="https://laravel-after-deploy.milon.im/">Laravel After Deploy</a>, a production playbook for Laravel at scale.</p>
+                <p>In December I gave the <a href="/talk/the-second-half-of-software-engineering-surviving-production-at-scale">ICEFronT 2026 keynote</a> at MBSTU: shipping is the easy part; surviving production at scale is the work after deploy. At Punt I took the backend API suite to 16k concurrent users and cut redemption fraud by 38%. I also wrote <a href="https://laravel-after-deploy.milon.im/">Laravel After Deploy</a>, a production playbook for Laravel at scale.</p>
                 <p class="list-utility"><a href="/cv">Full CV →</a></p>
             </div>
         </section>
@@ -90,7 +90,15 @@ title: Nuruzzaman Milon
                 <div class="index-list">
                     @foreach ($talks->take(3) as $talk)
                         <a class="index-item is-compact" href="{{ $talk->getUrl() }}">
-                            <span class="index-title">{{ $talk->title }}</span>
+                            <span>
+                                <span class="index-title">{{ $talk->title }}</span>
+                                @php
+                                    $talkPlace = trim(implode(' · ', array_filter([(string) $talk->event, (string) $talk->venue])));
+                                @endphp
+                                @if ($talkPlace !== '')
+                                    <span class="index-meta">{{ $talkPlace }}</span>
+                                @endif
+                            </span>
                             <span class="index-date">{{ $talk->formattedDate($talk->date) }}</span>
                         </a>
                     @endforeach
