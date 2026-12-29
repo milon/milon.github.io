@@ -10,7 +10,7 @@ pagination:
 @section('meta')
     @include('_layouts._partials._index_meta', [
         'image' => 'writing',
-        'description' => "Writing by Nuruzzaman Milon",
+        'description' => "Notes on code, systems, and everything around them by Nuruzzaman Milon.",
     ])
 @endsection
 

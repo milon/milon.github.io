@@ -7,7 +7,7 @@ title: Contact
 @section('meta')
     @include('_layouts._partials._index_meta', [
         'image' => 'contact',
-        'description' => "Contact Nuruzzaman Milon",
+        'description' => "Contact Nuruzzaman Milon by email or on X, find his profiles elsewhere, or subscribe to the newsletter.",
     ])
 @endsection
 

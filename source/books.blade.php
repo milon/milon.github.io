@@ -7,7 +7,7 @@ title: Books
 @section('meta')
     @include('_layouts._partials._index_meta', [
         'image' => 'books',
-        'description' => "Books by Nuruzzaman Milon",
+        'description' => "Laravel After Deploy and Laravel PHP Web Framework, two books on Laravel by Nuruzzaman Milon.",
     ])
 @endsection
 

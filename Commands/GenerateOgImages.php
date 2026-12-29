@@ -46,6 +46,10 @@ class GenerateOgImages
             's' => 'Writing',
             't' => 'Two-phase commit *and what to reach for instead.*',
         ],
+        'the-second-half-of-software-engineering-surviving-production-at-scale' => [
+            's' => 'ICEFronT 2026 Keynote',
+            't' => 'The second half of software engineering: *surviving production at scale.*',
+        ],
     ];
 
     public function run(array $argv): int

@@ -14,6 +14,10 @@ return [
             return $site;
         }
 
+        if (preg_match('#^/(posts|talks)/(\d+)/?$#', (string) $page->getPath(), $match)) {
+            $topic .= ' — Page ' . $match[2];
+        }
+
         return $topic . ' | ' . $site;
     },
     'metaDescription' => function ($page, $fallback = null) {

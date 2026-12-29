@@ -760,6 +760,12 @@ html:has(.search-dialog[open]) {
 
 .section-body a:hover { box-shadow: inset 0 -2px 0 var(--ink); }
 
+/* Links with their own styling shouldn't pick up the text-link underline. */
+.section-body :is(.index-item, .shelf-item, .link-arrow, #paginator a, .list-utility a, .category-tags a, .cv-role-title a),
+.section-body :is(.index-item, .shelf-item, .link-arrow, #paginator a, .list-utility a, .category-tags a, .cv-role-title a):hover,
+.prose .category-tags a,
+.prose .category-tags a:hover { box-shadow: none; }
+
 /* ─────────────────────────────────────────────────────
    Index list (writing, talks)
    ───────────────────────────────────────────────────── */
@@ -1250,9 +1256,6 @@ html[data-theme="dark"] {
     padding: 0;
     border-top: none;
 
-    a,
-    a:hover { box-shadow: none; }
-
     span { color: var(--ink-4); }
 }
 
@@ -1471,10 +1474,6 @@ html[data-theme="dark"] {
     text-decoration: none;
     transition: background-color var(--transition), opacity var(--transition);
 }
-
-/* Beats the underline that .section-body puts on every link. */
-.section-body .shelf-item,
-.section-body .shelf-item:hover { box-shadow: none; }
 
 .shelf:hover .shelf-item {
     opacity: 0.45;

@@ -6,7 +6,7 @@ title: Nuruzzaman Milon
 
 @section('meta')
     @include('_layouts._partials._index_meta', [
-        'description' => "About Nuruzzaman Milon",
+        'description' => $page->siteDescription,
     ])
 @endsection
 

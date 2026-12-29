@@ -1,6 +1,9 @@
 @php
     $headline = $page->documentTitle($title ?? null);
     $description = $description ?? $page->metaDescription();
+    if (($pagination->currentPage ?? 1) > 1) {
+        $description .= ' Page ' . $pagination->currentPage . ' of ' . $pagination->totalPages . '.';
+    }
     $shareImage = $page->baseUrl . 'assets/images/og/' . ($image ?? 'default') . '.png';
 @endphp
 @if ($page->production)

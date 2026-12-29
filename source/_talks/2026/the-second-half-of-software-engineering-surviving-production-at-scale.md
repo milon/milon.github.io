@@ -5,6 +5,7 @@ date: '2026-12-20'
 event: ICEFronT 2026
 venue: MBSTU
 gist: ICEFronT 2026 keynote at MBSTU — shipping is the easy part; surviving production at scale is the hard part.
+ogImage: /assets/images/og/the-second-half-of-software-engineering-surviving-production-at-scale.png
 section: content
 syntaxHighlight: false
 ---
