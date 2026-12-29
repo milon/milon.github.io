@@ -8,10 +8,10 @@ syntaxHighlight: true
 categories: [data-structures]
 ---
 
-Directed Graph আর Undirected Graph এর মধ্যে বিশেষ তফাৎ নেই। শুধুমাত্র পেছনে আসার রাস্তাটা বন্ধ করে দিলেই Undirected Graph টা Directed হয়ে যাবে।
+Undirected Graph-এর প্রতিটা এজ দিয়ে দুই দিকেই যাওয়া যায়। তাই Adjacency Matrix-এ একটা এজ যোগ করার সময় দুই দিকের ঘরই চিহ্নিত করতে হয়।
 
 ```cpp
-//Directed graph
+//Undirected graph
 //Author: Milon
 
 #include<iostream>
@@ -41,7 +41,7 @@ int main(){
             cout<<"Invalid input"<<endl;
         else{
             list[a-1][b-1]=true;
-            //list[b-1][a-1]=true;      //for undirected graph
+            list[b-1][a-1]=true;
         }
     }
     cout<<endl;
