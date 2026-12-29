@@ -20,6 +20,22 @@
             @include('_layouts._partials._category_tags')
         </article>
 
+        <nav class="post-nav index-list" aria-label="More writing">
+            @foreach (['Newer' => $page->getPrevious(), 'Older' => $page->getNext()] as $direction => $adjacent)
+                @if ($adjacent)
+                    <a class="index-item is-compact" href="{{ $adjacent->getUrl() }}">
+                        <span>
+                            <span class="index-meta">{{ $direction }}</span>
+                            <span class="index-title">{{ $adjacent->title }}</span>
+                        </span>
+                        <span class="index-date">{{ $adjacent->formattedDate($adjacent->date) }}</span>
+                    </a>
+                @endif
+            @endforeach
+        </nav>
+
+        @include('_layouts._partials._newsletter')
+
         @include('_layouts._partials._back_to_home_link', [
             'href' => '/posts',
             'label' => 'Back to Writing',

@@ -21,10 +21,23 @@ class GenerateIndex
             fn ($page) => $this->recordFromCategory($page)
         ));
 
+        $projects = collect($jigsaw->getConfig('openSource')['projects'])->map(
+            fn ($project) => $this->record(
+                title: $project['name'],
+                gist: $project['description'],
+                categories: array_filter(['open-source', $project['meta'], $project['language'] ?? null]),
+                link: $project['url'],
+                type: 'project',
+                dateLabel: '',
+                isbn: '',
+            )
+        );
+
         $data = $posts
             ->merge($talks)
             ->merge($categories)
             ->merge($this->staticRecords($jigsaw))
+            ->merge($projects)
             ->values();
 
         file_put_contents(

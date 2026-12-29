@@ -1245,6 +1245,26 @@ html[data-theme="dark"] {
     border-color: var(--ink);
 }
 
+.category-index {
+    margin: 0 0 28px;
+    padding: 0;
+    border-top: none;
+
+    a,
+    a:hover { box-shadow: none; }
+
+    span { color: var(--ink-4); }
+}
+
+.post-nav {
+    margin: 44px 0;
+
+    .index-meta {
+        margin: 0 0 4px;
+        text-transform: uppercase;
+    }
+}
+
 /* ─────────────────────────────────────────────────────
    Back link
    ───────────────────────────────────────────────────── */
@@ -1677,6 +1697,7 @@ html[data-theme="dark"] {
 
 .newsletter {
     max-width: none;
+    scroll-margin-top: 100px;
     border: 1px solid var(--rule);
     border-radius: 2px;
     padding: 28px;

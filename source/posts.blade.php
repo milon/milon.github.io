@@ -2,7 +2,7 @@
 title: Writing
 pagination:
   collection: posts
-  perPage: 7
+  perPage: 10
 ---
 
 @extends('_layouts.master')
@@ -25,10 +25,19 @@ pagination:
         <section class="section">
             <h2 class="section-label">Index</h2>
             <div class="section-body is-wide">
+                @php
+                    $categoryCounts = $posts->flatMap(fn ($post) => $post->getCategories())->countBy()->sortDesc();
+                @endphp
+                <nav class="category-tags category-index" aria-label="Categories">
+                    @foreach ($categoryCounts as $category => $count)
+                        <a href="{{ $page->categoryPath($category) }}">#{{ $category }} <span>{{ $count }}</span></a>
+                    @endforeach
+                </nav>
+
                 <div class="index-list">
                     @foreach ($pagination->items as $post)
                         <a class="index-item" href="{{ $post->getUrl() }}">
-                            <span class="index-num">{{ str_pad(((int) $pagination->currentPage - 1) * 7 + $loop->iteration, 3, '0', STR_PAD_LEFT) }}</span>
+                            <span class="index-num">{{ str_pad(((int) $pagination->currentPage - 1) * 10 + $loop->iteration, 3, '0', STR_PAD_LEFT) }}</span>
                             <span>
                                 <span class="index-title" style="view-transition-name: post-{{ $post->getFilename() }}">{{ $post->title }}</span>
                                 <span class="index-gist">{{ $post->gist }}</span>

@@ -124,7 +124,7 @@
                     <a href="/github">GitHub</a>
                     <a href="/linkedin">LinkedIn</a>
                     <a href="/feed.xml">RSS</a>
-                    <a href="/contact">Newsletter</a>
+                    <a href="/contact#newsletter">Newsletter</a>
                 </span>
             </div>
         </footer>

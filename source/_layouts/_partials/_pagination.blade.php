@@ -1,3 +1,4 @@
+@if ($pagination->totalPages > 1)
 <section id="paginator">
     @if ($previous = $pagination->previous)
         <a href="{{ $pagination->first }}" aria-label="First page">«</a>
@@ -58,3 +59,4 @@
         <span>»</span>
     @endif
 </section>
+@endif
