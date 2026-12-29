@@ -110,7 +110,7 @@ title: Nuruzzaman Milon
         <section class="section">
             <h2 class="section-label">06 — Open source</h2>
             <div class="section-body">
-                <p><a href="https://github.com/milon/barcode">milon/barcode</a> — barcode generation for Laravel and plain PHP, with {{ $page->barcodeStats['downloadsTotalLabel'] ?? '15M+' }} Packagist downloads. Plus circuit breakers, static URL shorteners, and other tools on <a href="/open-source">the open-source page</a>.</p>
+                <p><a href="https://github.com/milon/barcode">milon/barcode</a> — barcode generation for Laravel and plain PHP, with {{ $page->barcodeStats['downloadsTotalLabel'] ?? '18M+' }} Packagist downloads. Plus circuit breakers, static URL shorteners, and other tools on <a href="/open-source">the open-source page</a>.</p>
                 <p class="list-utility"><a href="/open-source">Open source →</a></p>
             </div>
         </section>

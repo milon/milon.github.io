@@ -16,7 +16,7 @@ title: CV
     @php
         $contact = $page->contact;
         $cv = $page->cv;
-        $downloads = $page->barcodeStats['downloadsTotalLabel'] ?? '15M+';
+        $downloads = $page->barcodeStats['downloadsTotalLabel'] ?? '18M+';
     @endphp
     <div class="shell">
         <div class="page-head">

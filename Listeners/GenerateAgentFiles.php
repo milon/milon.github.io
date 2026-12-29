@@ -59,7 +59,7 @@ class GenerateAgentFiles
         })->implode("\n");
 
         $stats = $jigsaw->getConfig('barcodeStats') ?? [];
-        $total = $stats['downloadsTotalLabel'] ?? '15M+';
+        $total = $stats['downloadsTotalLabel'] ?? '18M+';
 
         $markdown = <<<MD
 # Nuruzzaman Milon
@@ -169,7 +169,7 @@ MD;
         $stats = $jigsaw->getConfig('barcodeStats') ?? [];
         $stars = $stats['starsLabel'] ?? '~1.5k';
         $forks = $stats['forksLabel'] ?? '300+';
-        $total = $stats['downloadsTotalLabel'] ?? '15M+';
+        $total = $stats['downloadsTotalLabel'] ?? '18M+';
         $monthly = $stats['downloadsMonthlyLabel'] ?? '~500k';
 
         $openSource = require dirname(__DIR__) . '/data/open-source.php';
@@ -222,7 +222,7 @@ MD;
         $contact = require dirname(__DIR__) . '/data/contact.php';
         $cv = require dirname(__DIR__) . '/data/cv.php';
         $stats = $jigsaw->getConfig('barcodeStats') ?? [];
-        $downloads = $stats['downloadsTotalLabel'] ?? '15M+';
+        $downloads = $stats['downloadsTotalLabel'] ?? '18M+';
 
         $experience = '';
         foreach ($cv['experience'] as $org) {
@@ -608,7 +608,7 @@ MD;
             return <<<XML
     <entry>
         <id>{$url}</id>
-        <link type="text/html" rel="alternate" href="{$url}" />
+        <link type="text/html" rel="alternate" href="{$url}/" />
         <link type="text/markdown" rel="alternate" href="{$url}.md" />
         <title>{$title}</title>
         <published>{$atom}</published>
@@ -621,7 +621,7 @@ MD;
 XML;
         })->implode("\n");
 
-        $updated = date(DATE_ATOM);
+        $updated = $this->formatAtomDate($posts->first()?->date);
         $feed = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
@@ -629,7 +629,7 @@ XML;
     <link href="{$baseUrl}/" />
     <link type="application/atom+xml" rel="self" href="{$baseUrl}/feed.xml" />
     <updated>{$updated}</updated>
-    <id>tag:milon.im,{$updated}:feed</id>
+    <id>tag:milon.im,2026:feed</id>
     <author>
         <name>Nuruzzaman Milon</name>
     </author>

@@ -8,7 +8,7 @@ gist: PHP packages on Packagist, led by a barcode library with millions of downl
 @section('meta')
     @include('_layouts._partials._index_meta', [
         'image' => 'open-source',
-        'description' => "Open-source packages by Nuruzzaman Milon — including milon/barcode with " . ($page->barcodeStats['downloadsTotalLabel'] ?? '15M+') . " downloads.",
+        'description' => "Open-source packages by Nuruzzaman Milon — including milon/barcode with " . ($page->barcodeStats['downloadsTotalLabel'] ?? '18M+') . " downloads.",
     ])
 @endsection
 

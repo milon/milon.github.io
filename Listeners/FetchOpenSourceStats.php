@@ -11,10 +11,10 @@ class FetchOpenSourceStats
 
     /** Fallback values used when an API is unreachable so the build still succeeds. */
     private const FALLBACK = [
-        'stars' => 1480,
-        'forks' => 326,
-        'downloadsTotal' => 15600000,
-        'downloadsMonthly' => 530000,
+        'stars' => 1484,
+        'forks' => 327,
+        'downloadsTotal' => 18100000,
+        'downloadsMonthly' => 819000,
     ];
 
     public function handle(Jigsaw $jigsaw): void

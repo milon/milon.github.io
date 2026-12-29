@@ -10,6 +10,7 @@ $events->afterBuild(App\Listeners\GenerateSitemap::class);
 $events->afterBuild(App\Listeners\GenerateIndex::class);
 $events->afterBuild(App\Listeners\GenerateAgentFiles::class);
 $events->afterBuild(Milon\JigsawUrlShortener\GenerateUrlRedirect::class);
+$events->afterBuild(App\Listeners\AddTrailingSlashes::class);
 
 $container->bind(
     TightenCo\Jigsaw\Parsers\MarkdownParserContract::class,

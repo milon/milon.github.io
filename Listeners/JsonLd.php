@@ -56,7 +56,7 @@ class JsonLd
     public static function graph($page): array
     {
         $origin = static::origin($page);
-        $url = static::absoluteUrl($page);
+        $url = rtrim(static::absoluteUrl($page), '/') . '/';
         $personId = $origin . '/#person';
         $websiteId = $origin . '/#website';
         $path = '/' . ltrim((string) $page->getPath(), '/');
@@ -240,9 +240,9 @@ class JsonLd
                         'position' => 2,
                         'item' => [
                             '@type' => 'Book',
-                            '@id' => $origin . '/book/laravel#book',
+                            '@id' => $origin . '/book/laravel/#book',
                             'name' => 'Laravel PHP Web Framework',
-                            'url' => $origin . '/book/laravel',
+                            'url' => $origin . '/book/laravel/',
                             'isbn' => '978-984-33-9190-2',
                             'inLanguage' => 'bn',
                             'datePublished' => '2015-05',

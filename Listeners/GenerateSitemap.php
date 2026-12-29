@@ -50,7 +50,7 @@ class GenerateSitemap
                 $lastmod = $lastmods['/' . $match[1]] ?? null;
             }
 
-            $sitemap->addItem($baseUrl . $normalized, $lastmod, Sitemap::WEEKLY);
+            $sitemap->addItem($baseUrl . rtrim($normalized, '/') . '/', $lastmod, Sitemap::WEEKLY);
         });
 
         $sitemap->write();

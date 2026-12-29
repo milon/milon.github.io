@@ -87,7 +87,7 @@ class GenerateIndex
     private function staticRecords(Jigsaw $jigsaw): array
     {
         $stats = $jigsaw->getConfig('barcodeStats') ?? [];
-        $downloads = $stats['downloadsTotalLabel'] ?? '15M+';
+        $downloads = $stats['downloadsTotalLabel'] ?? '18M+';
 
         return [
             $this->record(
@@ -187,7 +187,7 @@ class GenerateIndex
             'title' => $title,
             'gist' => $gist,
             'categories' => array_values($categories),
-            'link' => $link,
+            'link' => str_starts_with($link, '/') ? rtrim($link, '/') . '/' : $link,
             'type' => $type,
             'dateLabel' => $dateLabel,
             'isbn' => $isbn,
