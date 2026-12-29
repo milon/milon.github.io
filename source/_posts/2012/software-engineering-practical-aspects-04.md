@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-৪'
 date: '2012-11-28'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: প্রজেক্ট চলাকালীন সাধারণ ঝুঁকি আর সেগুলো সামলানোর উপায়।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

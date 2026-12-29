@@ -52,9 +52,12 @@ class GenerateOgImages
         ],
     ];
 
+    private array $cards = self::CARDS;
+
     public function run(array $argv): int
     {
         $root = dirname(__DIR__);
+        $this->cards += $this->articleCards($root . '/source');
         $outputDir = $root . '/source/assets/images/og';
         $names = $this->requestedCards($argv);
 
@@ -83,7 +86,7 @@ class GenerateOgImages
 
             foreach ($names as $name) {
                 $path = $outputDir . '/' . $name . '.png';
-                $query = http_build_query(self::CARDS[$name]);
+                $query = http_build_query($this->cards[$name]);
                 $url = "http://127.0.0.1:{$port}/_assets/og/template.html?{$query}";
 
                 $this->screenshot($chrome, $url, $path);
@@ -105,17 +108,36 @@ class GenerateOgImages
         return 0;
     }
 
+    /** One card per post and talk, titled from its front matter. */
+    private function articleCards(string $source): array
+    {
+        $cards = [];
+
+        foreach (['_posts' => 'Writing', '_talks' => 'Talks'] as $dir => $section) {
+            foreach (glob("{$source}/{$dir}/*/*.md") as $file) {
+                $frontMatter = \Symfony\Component\Yaml\Yaml::parse(explode('---', (string) file_get_contents($file), 3)[1]);
+                $cards[basename($file, '.md')] = ['s' => $section, 't' => $frontMatter['title'], 'fit' => 1];
+            }
+        }
+
+        return $cards;
+    }
+
     private function requestedCards(array $argv): ?array
     {
         $requested = array_values(array_filter(array_slice($argv, 1), fn ($arg) => $arg !== '--'));
 
         if ($requested === []) {
-            return array_keys(self::CARDS);
+            // Article cards are only added when missing; name one to re-render it.
+            return array_values(array_filter(
+                array_keys($this->cards),
+                fn ($name) => isset(self::CARDS[$name]) || ! is_file(dirname(__DIR__) . "/source/assets/images/og/{$name}.png"),
+            ));
         }
 
         foreach ($requested as $name) {
-            if (! isset(self::CARDS[$name])) {
-                fwrite(STDERR, "Unknown card '{$name}'. Known: " . implode(', ', array_keys(self::CARDS)) . "\n");
+            if (! isset($this->cards[$name])) {
+                fwrite(STDERR, "Unknown card '{$name}'. Known: " . implode(', ', array_keys($this->cards)) . "\n");
                 return null;
             }
         }

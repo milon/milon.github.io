@@ -342,10 +342,20 @@ class JsonLd
         return $data;
     }
 
-    private static function shareImage($page, string $default): string
+    public static function ogImage($page): ?string
     {
         if ($page->ogImage) {
-            $image = (string) $page->ogImage;
+            return (string) $page->ogImage;
+        }
+
+        $card = '/assets/images/og/' . $page->getFilename() . '.png';
+
+        return is_file(dirname(__DIR__) . '/source' . $card) ? $card : null;
+    }
+
+    private static function shareImage($page, string $default): string
+    {
+        if ($image = static::ogImage($page)) {
 
             return str_starts_with($image, 'http')
                 ? $image

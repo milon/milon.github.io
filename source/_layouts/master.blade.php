@@ -68,8 +68,8 @@
         @endif
     </head>
     <body>
-        <a class="skip-link" href="#body">Skip to content</a>
-        <header class="topbar" id="topbar">
+        <a class="skip-link" href="#body" lang="en">Skip to content</a>
+        <header class="topbar" id="topbar" lang="en">
             <a class="wordmark" href="{{ $page->baseUrl }}" aria-label="Nuruzzaman Milon — home">
                 <span class="wm-logo"><span class="wm-n">n</span><span class="wm-sep" aria-hidden="true"><span class="wm-colon">:</span><span class="wm-slashes">//</span></span><span class="wm-m">m</span></span>
                 <span class="wm-title">Nuruzzaman Milon</span>
@@ -117,7 +117,7 @@
             @yield('body')
         </main>
 
-        <footer id="footer">
+        <footer id="footer" lang="en">
             <div class="footer-inner">
                 <span>© {{ date('Y') }} Nuruzzaman Milon · <a rel="license" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span>
                 <span class="footer-links">

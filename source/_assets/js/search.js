@@ -3,13 +3,16 @@ import Fuse from 'fuse.js';
 const INDEX_URL = '/index.json';
 const MAX_RESULTS = 8;
 const DEBOUNCE_MS = 120;
-const HINT = 'Type to search writing, talks, books, packages, and categories.';
+const HINT = 'Type to search writing, talks, books, projects, and categories.';
 
 const TYPE_LABELS = {
     post: 'Writing',
     talk: 'Talk',
     book: 'Book',
     category: 'Category',
+    project: 'Project',
+    package: 'Project',
+    page: 'Page',
 };
 
 // ignoreLocation matters: Fuse otherwise penalises matches late in a string,
@@ -21,6 +24,7 @@ const FUSE_OPTIONS = {
     minMatchCharLength: 2,
     keys: [
         { name: 'title', weight: 0.55 },
+        { name: 'keywords', weight: 0.4 },
         { name: 'gist', weight: 0.25 },
         { name: 'isbn', weight: 0.15 },
         { name: 'categories', weight: 0.05 },
@@ -111,12 +115,14 @@ function boot() {
         const title = document.createElement('span');
         title.className = 'search-item-title';
         title.textContent = item.title;
+        if (/[\u0980-\u09FF]/.test(item.title)) title.lang = 'bn';
         option.appendChild(title);
 
         if (item.gist) {
             const gist = document.createElement('span');
             gist.className = 'search-item-gist';
             gist.textContent = item.gist;
+            if (/[\u0980-\u09FF]/.test(item.gist) && title.lang) gist.lang = 'bn';
             option.appendChild(gist);
         }
 
@@ -179,6 +185,10 @@ function boot() {
     }
 
     trigger.addEventListener('click', open);
+
+    dialog.querySelector('.search-close').addEventListener('click', function () {
+        dialog.close();
+    });
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;

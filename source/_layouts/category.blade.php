@@ -34,8 +34,8 @@
                         <a class="index-item" href="{{ $post->getUrl() }}">
                             <span class="index-num">{{ str_pad($loop->iteration, 3, '0', STR_PAD_LEFT) }}</span>
                             <span>
-                                <span class="index-title" style="view-transition-name: post-{{ $post->getFilename() }}">{{ $post->title }}</span>
-                                <span class="index-gist">{{ $post->gist }}</span>
+                                <span class="index-title" lang="{{ $page->textLanguage($post->title) }}" style="view-transition-name: post-{{ $post->getFilename() }}">{{ $post->title }}</span>
+                                <span class="index-gist" lang="{{ $page->textLanguage($post->gist) }}">{{ $post->gist }}</span>
                             </span>
                             <span class="index-date">{{ $post->formattedDate($post->date) }}</span>
                         </a>

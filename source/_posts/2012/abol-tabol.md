@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: আবোল-তাবোল
 date: '2012-11-24'
-gist: আবোল-তাবোল চিন্তা।
+gist: দেশের অবস্থা, ক্রিকেট আর বিশ্ববিদ্যালয় জীবন নিয়ে এলোমেলো ভাবনা।
 section: content
 syntaxHighlight: false
 categories: [personal]

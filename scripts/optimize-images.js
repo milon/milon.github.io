@@ -88,7 +88,7 @@ async function rewriteHtml(destRoot, replacements) {
         return 0;
     }
 
-    const files = (await walk(destRoot)).filter((file) => file.endsWith('.html'));
+    const files = (await walk(destRoot)).filter((file) => /\.(html|md)$/.test(file) || file.endsWith('llms-full.txt'));
     let updated = 0;
 
     for (const file of files) {
@@ -135,7 +135,7 @@ export async function optimizeImages(destRoot) {
 
     const rewritten = await rewriteHtml(destRoot, replacements);
 
-    console.log(`Optimized ${converted} images, updated ${rewritten} HTML files.`);
+    console.log(`Optimized ${converted} images, updated ${rewritten} files.`);
 }
 
 const invoked = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;

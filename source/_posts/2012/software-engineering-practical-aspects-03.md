@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-৩'
 date: '2012-11-27'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: সফটওয়্যার কীভাবে আর কখন রিলিজ করবেন, পাবলিক রিলিজ থেকে ধাপে ধাপে রিলিজ।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

@@ -5,10 +5,10 @@
 
 $events->beforeBuild(App\Listeners\GenerateCategoryCollection::class);
 $events->beforeBuild(App\Listeners\FetchOpenSourceStats::class);
-$events->afterBuild(App\Listeners\OptimizeImages::class);
 $events->afterBuild(App\Listeners\GenerateSitemap::class);
 $events->afterBuild(App\Listeners\GenerateIndex::class);
 $events->afterBuild(App\Listeners\GenerateAgentFiles::class);
+$events->afterBuild(App\Listeners\OptimizeImages::class);
 $events->afterBuild(Milon\JigsawUrlShortener\GenerateUrlRedirect::class);
 $events->afterBuild(App\Listeners\AddTrailingSlashes::class);
 

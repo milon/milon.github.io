@@ -49,7 +49,7 @@ title: Nuruzzaman Milon
                 <div class="index-list">
                     @foreach ($posts->take(5) as $post)
                         <a class="index-item is-compact" href="{{ $post->getUrl() }}">
-                            <span class="index-title">{{ $post->title }}</span>
+                            <span class="index-title" lang="{{ $page->textLanguage($post->title) }}">{{ $post->title }}</span>
                             <span class="index-date">{{ $post->formattedDate($post->date) }}</span>
                         </a>
                     @endforeach
@@ -91,7 +91,7 @@ title: Nuruzzaman Milon
                     @foreach ($talks->take(3) as $talk)
                         <a class="index-item is-compact" href="{{ $talk->getUrl() }}">
                             <span>
-                                <span class="index-title">{{ $talk->title }}</span>
+                                <span class="index-title" lang="{{ $page->textLanguage($talk->title) }}">{{ $talk->title }}</span>
                                 @php
                                     $talkPlace = trim(implode(' · ', array_filter([(string) $talk->event, (string) $talk->venue])));
                                 @endphp

@@ -66,7 +66,10 @@ class GenerateIndex
             type: $type,
             dateLabel: $page->formattedDate($page->date),
             isbn: '',
-        );
+        ) + [
+            // Slugs are English, so Bengali posts can be found with English queries.
+            'keywords' => str_replace('-', ' ', (string) $page->getFilename()),
+        ];
     }
 
     private function recordFromCategory(PageVariable $page): array

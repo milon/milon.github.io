@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-২'
 date: '2012-11-26'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: প্রজেক্ট প্রস্তাবনা, ফিচার নির্বাচন আর কাজ চলাকালীন ফিডব্যাক নেওয়া।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

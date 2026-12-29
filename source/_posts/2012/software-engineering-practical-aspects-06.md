@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-৬'
 date: '2012-12-04'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: টিম লিডারের ভূমিকা আর দলে মানিয়ে চলার সময় যে সমস্যাগুলো আসে।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

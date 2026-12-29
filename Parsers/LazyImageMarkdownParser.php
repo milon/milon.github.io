@@ -28,9 +28,9 @@ class LazyImageMarkdownParser extends JigsawMarkdownParser
     private function highlightCode(string $html): string
     {
         $highlighted = preg_replace_callback(
-            '/<pre><code class="([^"]*)">(.*?)<\/code><\/pre>/s',
+            '/<pre><code(?: class="([^"]*)")?>(.*?)<\/code><\/pre>/s',
             function (array $match): string {
-                $classes = preg_split('/\s+/', trim($match[1])) ?: [];
+                $classes = preg_split('/\s+/', trim($match[1]), -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
                 if (in_array('hljs', $classes, true)) {
                     return $match[0];
@@ -45,12 +45,17 @@ class LazyImageMarkdownParser extends JigsawMarkdownParser
                     }
                 }
 
+                $code = $this->unescapeForHighlight(html_entity_decode($match[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+                if ($classes === []) {
+                    $language = $this->guessLanguage(trim($code));
+                }
+
                 if ($language === null || $language === '' || $language === 'mermaid') {
                     return $match[0];
                 }
 
                 $language = self::LANGUAGE_ALIASES[$language] ?? $language;
-                $code = $this->unescapeForHighlight(html_entity_decode($match[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
                 try {
                     $result = $this->highlighter->highlight($language, $code);
@@ -72,6 +77,28 @@ class LazyImageMarkdownParser extends JigsawMarkdownParser
         );
 
         return $highlighted ?? $html;
+    }
+
+    private function guessLanguage(string $code): ?string
+    {
+        $patterns = [
+            'python' => '/^(>>>|print\s)/',
+            'cpp' => '/^#include/',
+            'java' => '/System\.out\./',
+            'bash' => '#^(\(sudo\)|sudo|gksudo|cd|cp|git|composer|php|artisan|vagrant|brew|valet|npm|bower|pip|virtualenv|source|deactivate|wget|tar|make|curl|redis-cli|mysql|trash|laravel|python|/usr/bin/)\b#',
+            'json' => '/^(\{\s*)?"[^"]+":/',
+            'yaml' => '/^ip: /',
+            'coffeescript' => '/^# Emmet/',
+            'php' => '/<\?php|\$\w+|->|::|=>|\bfunction\s*\w*\s*\(/',
+        ];
+
+        foreach ($patterns as $language => $pattern) {
+            if (preg_match($pattern, $code)) {
+                return $language;
+            }
+        }
+
+        return null;
     }
 
     /**

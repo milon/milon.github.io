@@ -48,6 +48,9 @@ return [
     'pageLanguage' => function ($page) {
         return App\Listeners\JsonLd::language($page);
     },
+    'textLanguage' => function ($page, $text) {
+        return preg_match('/\p{Bengali}/u', (string) $text) ? 'bn' : 'en';
+    },
     'jsonLd' => function ($page) {
         return App\Listeners\JsonLd::encode($page);
     },
@@ -85,6 +88,15 @@ return [
     'categoryPath' => function ($page, $category) {
         return '/posts/category/' . $category;
     },
+    'series' => [
+        'Learn Python easily' => array_map(fn ($n) => "learn-python-easily-0{$n}", range(1, 7)),
+        'Setting up Atom Editor' => array_map(fn ($n) => "atom-editor-for-software-development-0{$n}", range(1, 4)),
+        'Software engineering: practical aspects' => array_map(fn ($n) => "software-engineering-practical-aspects-0{$n}", range(1, 7)),
+        'Data structures' => array_map(fn ($s) => "data-structure-{$s}", [
+            'linked-list', 'two-way-linked-list', 'stack', 'queue',
+            'undirected-graph', 'directed-graph', 'weighted-graph', 'adjacency-list',
+        ]),
+    ],
     'collections' => [
         'posts' => [
             'path' => 'post/{filename}',

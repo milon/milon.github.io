@@ -1,4 +1,4 @@
-<div class="newsletter" id="newsletter">
+<div class="newsletter" id="newsletter" lang="en">
     <h2>Occasional notes, no spam</h2>
     <p class="newsletter-intro">Want to know about my thoughts and what's going on? Subscribe below. One email when there's something worth sending, and nothing otherwise.</p>
     <form action="https://app.kit.com/forms/9731057/subscriptions" method="post" data-newsletter>
@@ -7,7 +7,7 @@
             <button type="submit" class="submit-btn">Subscribe</button>
         </p>
     </form>
-    <p class="newsletter-msg" data-newsletter-msg role="status" aria-live="polite" hidden></p>
+    <p class="newsletter-msg" data-newsletter-msg role="status" aria-live="polite"></p>
 </div>
 
 <script>
@@ -23,7 +23,6 @@
             function show(text, state) {
                 message.textContent = text;
                 message.setAttribute('data-state', state);
-                message.hidden = false;
             }
 
             form.addEventListener('submit', function(event) {
@@ -31,7 +30,7 @@
 
                 button.disabled = true;
                 button.textContent = 'Subscribing';
-                message.hidden = true;
+                message.textContent = '';
 
                 // Kit answers with JSON instead of a redirect when we ask for it, and allows
                 // any origin. Sending url-encoded keeps this a simple request, so no preflight.

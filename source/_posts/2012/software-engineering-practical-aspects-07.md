@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-৭'
 date: '2012-12-12'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: টিমওয়ার্কে সদস্যদের নিয়ে যে সমস্যাগুলো হয় আর তার সমাধান।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

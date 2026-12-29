@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: 'সফটয়্যার ইঞ্জিনিয়ারিং: ব্যবহারিক আঙ্গিক-৫'
 date: '2012-11-29'
-gist: My thoughts on Software Engineering's practical aspects.
+gist: স্টুডেন্ট প্রজেক্টে দলে কাজ করা আর ভারসাম্যপূর্ণ টিম গড়া।
 section: content
 syntaxHighlight: false
 categories: [software-engineering]

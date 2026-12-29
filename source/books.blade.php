@@ -51,7 +51,7 @@ title: Books
                             <span class="sep">/</span>
                             <span>2015 · May</span>
                         </p>
-                        <p class="book-desc">লারাভেল পিএইচপি ওয়েব ফ্রেমওয়ার্ক — a Bengali language book on the Laravel PHP framework, covering the fundamentals for PHP developers looking to adopt modern framework practices.</p>
+                        <p class="book-desc"><span lang="bn">লারাভেল পিএইচপি ওয়েব ফ্রেমওয়ার্ক</span> — a Bengali language book on the Laravel PHP framework, covering the fundamentals for PHP developers looking to adopt modern framework practices.</p>
                         <p class="book-sub">ISBN 978-9843391902</p>
                         <a class="link-arrow" href="/book/laravel">More details →</a>
                     </div>

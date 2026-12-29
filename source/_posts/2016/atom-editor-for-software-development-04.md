@@ -34,7 +34,7 @@ You can install [jsonlint](https://atom.io/packages/linter-jsonlint) and [bootli
 
 There are two popular linter for javascript. One is [jshint](http://jshint.com) and other is [jslint](http://www.jslint.com). They are not better from one another, they are just different. I personally use jshint. Install it from terminal by typing `apm install linter-jshint` and then give it's path in settings just like the previous one.
 
-<video autoplay loop muted playsinline preload="metadata" width="960" height="632" poster="/assets/images/posts/linter-js-poster.webp">
+<video autoplay controls loop muted playsinline preload="metadata" width="960" height="632" poster="/assets/images/posts/linter-js-poster.webp">
   <source src="/assets/images/posts/linter-js.webm" type="video/webm">
   <source src="/assets/images/posts/linter-js.mp4" type="video/mp4">
 </video>

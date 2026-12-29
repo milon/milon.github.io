@@ -643,7 +643,21 @@ XML;
         $jigsaw->writeOutputFile('feed.xml', $payload);
         $jigsaw->writeOutputFile('atom.xml', $payload);
         $jigsaw->writeOutputFile('rss.xml', $payload);
-        $jigsaw->writeOutputFile('rss/index.html', $payload);
+        $jigsaw->writeOutputFile('rss/index.html', <<<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>milon.im feed</title>
+        <meta name="robots" content="noindex">
+        <meta http-equiv="Refresh" content="0; url=/feed.xml">
+    </head>
+    <body>
+        <p><a href="/feed.xml">milon.im feed</a></p>
+    </body>
+</html>
+
+HTML);
     }
 
     private function writeApiCatalog(Jigsaw $jigsaw, string $baseUrl): void

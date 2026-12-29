@@ -30,8 +30,8 @@ pagination:
                         <a class="index-item" href="{{ $talk->getUrl() }}">
                             <span class="index-num">{{ str_pad(((int) $pagination->currentPage - 1) * 7 + $loop->iteration, 3, '0', STR_PAD_LEFT) }}</span>
                             <span>
-                                <span class="index-title" style="view-transition-name: talk-{{ $talk->getFilename() }}">{{ $talk->title }}</span>
-                                <span class="index-gist">{{ $talk->gist }}</span>
+                                <span class="index-title" lang="{{ $page->textLanguage($talk->title) }}" style="view-transition-name: talk-{{ $talk->getFilename() }}">{{ $talk->title }}</span>
+                                <span class="index-gist" lang="{{ $page->textLanguage($talk->gist) }}">{{ $talk->gist }}</span>
                                 @php
                                     $talkPlace = trim(implode(' · ', array_filter([(string) $talk->event, (string) $talk->venue])));
                                 @endphp

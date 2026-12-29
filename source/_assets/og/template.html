@@ -18,6 +18,13 @@
     font-style: normal;
 }
 
+@font-face {
+    font-family: 'Noto Sans Bengali';
+    src: url('/assets/fonts/NotoSansBengali.woff2') format('woff2');
+    font-weight: 400 600;
+    unicode-range: U+0964-0965, U+0980-09FE, U+200C-200D;
+}
+
 :root {
     --ink: #111111;
     --ink-3: #5c5c5c;
@@ -26,7 +33,7 @@
     --rule: #c8c8c8;
     --paper: #f0f0f0;
     --mono: '0xProto', ui-monospace, monospace;
-    --display: 'Syne', system-ui, sans-serif;
+    --display: 'Syne', 'Noto Sans Bengali', system-ui, sans-serif;
     --logo: 'Unbounded', system-ui, sans-serif;
 }
 
@@ -94,6 +101,8 @@ h1 {
 h1 em { font-style: normal; font-weight: 500; color: var(--ink-3); }
 
 h1.long { font-size: 66px; max-width: 18ch; }
+h1.fit { max-width: 100%; }
+h1.bengali { letter-spacing: 0; line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -120,6 +129,8 @@ el.innerHTML = title
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 
 if (el.textContent.length > 42) el.classList.add('long');
+if (q.get('fit')) el.classList.add('fit');
+if (/[\u0980-\u09FF]/.test(title)) el.classList.add('bengali');
 
 if (q.get('k')) document.getElementById('kicker').textContent = q.get('k');
 if (q.get('s')) document.getElementById('section').textContent = q.get('s');
@@ -128,6 +139,14 @@ if (q.get('m')) document.getElementById('meta').textContent = q.get('m');
 document.documentElement.setAttribute('data-og-status', 'pending');
 
 document.fonts.ready.then(function () {
+    if (q.get('fit')) {
+        var size = parseFloat(getComputedStyle(el).fontSize);
+        while (el.offsetHeight > 330 && size > 32) {
+            el.style.fontSize = (size -= 4) + 'px';
+        }
+    }
+
+
     var probe = document.createElement('canvas').getContext('2d');
 
     function width(font) {

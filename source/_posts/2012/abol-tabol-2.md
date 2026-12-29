@@ -2,7 +2,7 @@
 extends: _layouts.post
 title: আবোল-তাবোল ২
 date: '2012-12-08'
-gist: আবোল-তাবোল চিন্তা।
+gist: ঢাকায় ফেরা, পরীক্ষা, নষ্ট পিসি আর ডিজিটাল ওয়ার্ল্ড ২০১২ নিয়ে এলোমেলো ভাবনা।
 section: content
 syntaxHighlight: false
 categories: [personal]

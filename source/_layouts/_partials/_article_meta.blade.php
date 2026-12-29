@@ -2,12 +2,12 @@
     $headline = $page->documentTitle();
     $description = $page->metaDescription();
 
-    // A post can point at its own card with `ogImage:` in front matter;
-    // otherwise it falls back to the card for its section.
-    if ($page->ogImage) {
-        $shareImage = str_starts_with($page->ogImage, 'http')
-            ? $page->ogImage
-            : $page->baseUrl . ltrim($page->ogImage, '/');
+    // A post can point at its own card with `ogImage:` in front matter, or use the
+    // card named after its slug; otherwise it falls back to the card for its section.
+    if ($ownImage = App\Listeners\JsonLd::ogImage($page)) {
+        $shareImage = str_starts_with($ownImage, 'http')
+            ? $ownImage
+            : $page->baseUrl . ltrim($ownImage, '/');
     } else {
         $shareImage = $page->baseUrl . 'assets/images/og/' . ($image ?? 'writing') . '.png';
     }
