@@ -260,7 +260,6 @@ HTML: [/cv](/cv). PDF: [/assets/pdf/Nuruzzaman_Milon_cv.pdf](/assets/pdf/Nuruzza
 ## Contact
 
 - Email: [{$contact['email']}]({$contact['emailMailto']})
-- Phone: {$contact['phone']}
 - Site: [{$contact['website']}]({$contact['websiteUrl']}/)
 - LinkedIn: [{$contact['linkedinPath']}]({$contact['linkedinPath']})
 - GitHub: [/github](/github)

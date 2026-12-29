@@ -150,7 +150,7 @@ function boot() {
 
         if (!fuse) {
             results = [];
-            setStatus('Search is unavailable.');
+            setStatus(pending ? 'Loading…' : 'Search is unavailable.');
             return;
         }
 

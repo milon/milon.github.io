@@ -6,7 +6,6 @@
  * @return array{
  *     email: string,
  *     emailMailto: string,
- *     phone: string,
  *     website: string,
  *     websiteUrl: string,
  *     xHandle: string,
@@ -19,7 +18,6 @@
 return [
     'email' => 'contact@milon.im',
     'emailMailto' => 'mailto:contact@milon.im',
-    'phone' => '+1 (604) 735-7681',
     'website' => 'milon.im',
     'websiteUrl' => 'https://milon.im',
     'xHandle' => '@to_milon',
