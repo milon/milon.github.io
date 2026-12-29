@@ -189,4 +189,4 @@ Finally I added the search component in the the navbar to render the search fiel
 
 It just works like a bridge.
 
-You can visit the website [here](https://easy-recipes.netlify.app) and the whole source code can be found in [Github](https://github.com/milon/recipe). Enjoy!
+You can visit the website [here](https://recipes.milon.im/) and the whole source code can be found in [Github](https://github.com/milon/recipes). Enjoy!

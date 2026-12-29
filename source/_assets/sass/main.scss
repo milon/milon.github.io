@@ -122,11 +122,11 @@ html[data-theme="dark"] {
    View transitions
    ───────────────────────────────────────────────────── */
 
-@view-transition {
-    navigation: auto;
-}
-
 @media not (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: auto; }
+
+    html { scroll-behavior: smooth; }
+
     .topbar { view-transition-name: site-header; }
     #body   { view-transition-name: main-content; }
 
@@ -153,7 +153,6 @@ html {
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-behavior: smooth;
     color-scheme: light;
 }
 
@@ -591,7 +590,8 @@ html:has(.search-dialog[open]) {
     border-top: 1px solid var(--rule);
 }
 
-.search-status[hidden] { display: none; }
+/* Stay in the accessibility tree so the next message is announced. */
+.search-status:empty { padding: 0; border: 0; }
 
 /* ─────────────────────────────────────────────────────
    Layout
@@ -1018,6 +1018,19 @@ html:has(.search-dialog[open]) {
     border-radius: 2px;
 }
 
+.prose .slides-embed {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin: 34px 0;
+    background-color: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    box-shadow: none;
+    font-family: var(--mono-font);
+    font-size: 13px;
+}
+
 .prose figcaption {
     font-family: var(--mono-font);
     font-size: 12px;
@@ -1086,6 +1099,30 @@ pre code {
     line-height: 1.7;
     color: var(--ink-2);
 }
+
+.code-block {
+    position: relative;
+    max-width: none;
+}
+
+.code-block pre { padding-top: 38px; }
+
+.code-copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    font-family: var(--mono-font);
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ink-3);
+    background-color: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.code-copy:hover { color: var(--ink); }
 
 .mermaid-wrap {
     margin: 0 0 26px;

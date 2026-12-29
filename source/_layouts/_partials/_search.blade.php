@@ -23,6 +23,6 @@
 
         <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
 
-        <p id="search-status" class="search-status">Type to search writing, talks, books, and categories.</p>
+        <p id="search-status" class="search-status" role="status">Type to search writing, talks, books, and categories.</p>
     </div>
 </dialog>

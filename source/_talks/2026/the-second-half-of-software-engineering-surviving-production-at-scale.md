@@ -22,6 +22,6 @@ The talk follows one flash sale that went wrong: a payment provider that slowed 
 
 None of these problems belong to a particular language or framework. The examples are composites from work across healthcare, e-commerce, payments, logistics, and real-money platforms, with identifying details removed.
 
-<script async class="speakerdeck-embed" data-id="4fbe84b15ee449cc83020b03fa218a92" data-ratio="1.77777777777778" src="//speakerdeck.com/assets/embed.js"></script>
+<a class="slides-embed" href="https://speakerdeck.com/player/4fbe84b15ee449cc83020b03fa218a92">Load slides</a>
 
 [View on Speaker Deck](https://speakerdeck.com/milon/the-second-half-of-software-engineering-surviving-production-at-scale-slidev)

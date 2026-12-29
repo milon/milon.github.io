@@ -45,4 +45,31 @@
     @if($page->mermaid)
         @include('_layouts._partials._mermaid')
     @endif
+
+    <script>
+        if (navigator.clipboard) {
+            document.querySelectorAll('.prose pre:not(.mermaid-fallback) > code:not(.language-mermaid)').forEach(function(code) {
+                var pre = code.parentNode;
+                var wrap = document.createElement('div');
+                var button = document.createElement('button');
+                wrap.className = 'code-block';
+                button.type = 'button';
+                button.className = 'code-copy';
+                button.textContent = 'Copy';
+                button.setAttribute('aria-live', 'polite');
+                pre.replaceWith(wrap);
+                wrap.append(pre, button);
+
+                button.addEventListener('click', function() {
+                    navigator.clipboard.writeText(code.textContent).then(function() {
+                        button.textContent = 'Copied';
+                    }, function() {
+                        button.textContent = 'Failed';
+                    }).then(function() {
+                        setTimeout(function() { button.textContent = 'Copy'; }, 1500);
+                    });
+                });
+            });
+        }
+    </script>
 @endsection

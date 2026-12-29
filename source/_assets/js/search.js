@@ -53,7 +53,6 @@ function boot() {
 
     function setStatus(text) {
         status.textContent = text;
-        status.hidden = text === '';
     }
 
     // The index is only worth fetching once someone actually searches.

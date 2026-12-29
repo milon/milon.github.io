@@ -85,9 +85,6 @@ return [
     'categoryPath' => function ($page, $category) {
         return '/posts/category/' . $category;
     },
-    'selected' => function($page, $section) {
-        return ($page->getPath() === $section) ? 'selected' : '';
-    },
     'collections' => [
         'posts' => [
             'path' => 'post/{filename}',

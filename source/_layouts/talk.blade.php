@@ -30,6 +30,20 @@
         ])
     </div>
 
+    <script>
+        document.querySelectorAll('.slides-embed').forEach(function(link) {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                var frame = document.createElement('iframe');
+                frame.src = link.href;
+                frame.title = 'Slides: ' + document.querySelector('h1').textContent;
+                frame.allowFullscreen = true;
+                link.replaceWith(frame);
+                frame.focus();
+            });
+        });
+    </script>
+
     @if($page->mermaid)
         @include('_layouts._partials._mermaid')
     @endif

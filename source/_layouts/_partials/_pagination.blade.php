@@ -12,7 +12,7 @@
         @foreach ($pagination->pages as $pageNumber => $path)
             @if($pageNumber <= $page->paginationLinkNumber)
                 <a href="{{ $path }}"
-                class="{{ $pagination->currentPage == $pageNumber ? 'selected' : '' }}">
+                @if ($pagination->currentPage == $pageNumber) class="selected" aria-current="page" @endif>
                     {{ $pageNumber }}
                 </a>
             @endif
@@ -28,7 +28,7 @@
         @foreach ($pagination->pages as $pageNumber => $path)
             @if($pageNumber > ($pagination->totalPages - $page->paginationLinkNumber))
                 <a href="{{ $path }}"
-                class="{{ $pagination->currentPage == $pageNumber ? 'selected' : '' }}">
+                @if ($pagination->currentPage == $pageNumber) class="selected" aria-current="page" @endif>
                     {{ $pageNumber }}
                 </a>
             @endif
@@ -41,7 +41,7 @@
             @if( $pageNumber >= ($pagination->currentPage - floor($page->paginationLinkNumber / 2))
             && $pageNumber <= ($pagination->currentPage + floor($page->paginationLinkNumber / 2)) )
                 <a href="{{ $path }}"
-                class="{{ $pagination->currentPage == $pageNumber ? 'selected' : '' }}">
+                @if ($pagination->currentPage == $pageNumber) class="selected" aria-current="page" @endif>
                     {{ $pageNumber }}
                 </a>
             @endif

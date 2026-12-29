@@ -13,5 +13,4 @@ Recently(18th November, 2017) I have attended the first ever Laravel meetup of B
 
 The title of my speech was High Performance Laravel, was basically about how you can optimize Laravel for handle high traffic website and APIs. Here is the slides of that speech. Enjoy.<br>
 
-<script async="" class="speakerdeck-embed" data-id="0765f5811cfe41089eecdc70e4128505" data-ratio="1.77777777777778" src="//speakerdeck.com/assets/embed.js">
-</script>
+<a class="slides-embed" href="https://speakerdeck.com/player/0765f5811cfe41089eecdc70e4128505">Load slides</a>

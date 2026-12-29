@@ -75,13 +75,13 @@
                 <span class="wm-title">Nuruzzaman Milon</span>
             </a>
             <nav class="topbar-nav" id="topbar-nav">
-                <a data-num="01" class="{{ $page->selected('/') }}" href="/">Root</a>
-                <a data-num="02" class="{{ (strpos($page->getPath(), '/posts') === 0 || strpos($page->getPath(), '/post/') === 0) ? 'selected' : '' }}" href="/posts">Writing</a>
-                <a data-num="03" class="{{ ($page->getPath() === '/books' || strpos($page->getPath(), '/book/') === 0) ? 'selected' : '' }}" href="/books">Books</a>
-                <a data-num="04" class="{{ ($page->getPath() === '/talks' || strpos($page->getPath(), '/talk/') === 0) ? 'selected' : '' }}" href="/talks">Talks</a>
-                <a data-num="05" class="{{ $page->selected('/open-source') }}" href="/open-source">Open Source</a>
-                <a data-num="06" class="{{ $page->selected('/cv') }}" href="/cv">CV</a>
-                <a data-num="07" class="{{ $page->selected('/contact') }}" href="/contact">Contact</a>
+                <a data-num="01" @if ($page->getPath() === '/') class="selected" aria-current="page" @endif href="/">Root</a>
+                <a data-num="02" @if (strpos($page->getPath(), '/posts') === 0 || strpos($page->getPath(), '/post/') === 0) class="selected" aria-current="page" @endif href="/posts">Writing</a>
+                <a data-num="03" @if ($page->getPath() === '/books' || strpos($page->getPath(), '/book/') === 0) class="selected" aria-current="page" @endif href="/books">Books</a>
+                <a data-num="04" @if ($page->getPath() === '/talks' || strpos($page->getPath(), '/talk/') === 0) class="selected" aria-current="page" @endif href="/talks">Talks</a>
+                <a data-num="05" @if ($page->getPath() === '/open-source') class="selected" aria-current="page" @endif href="/open-source">Open Source</a>
+                <a data-num="06" @if ($page->getPath() === '/cv') class="selected" aria-current="page" @endif href="/cv">CV</a>
+                <a data-num="07" @if ($page->getPath() === '/contact') class="selected" aria-current="page" @endif href="/contact">Contact</a>
             </nav>
             <div class="topbar-tools">
                 <button type="button" class="search-trigger" id="search-trigger" title="Search" aria-label="Search">

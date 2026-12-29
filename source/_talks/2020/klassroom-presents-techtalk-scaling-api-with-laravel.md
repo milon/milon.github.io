@@ -11,7 +11,7 @@ syntaxHighlight: false
 
 I was invited to talk about Laravel API development and scaling on Muhammad Sumon Molla Selim's weekly web podcast **Klassroom presents the Techtalk**. We talked about a bunch of different things about API development for about 2 hours.
 
-<iframe width="600" height="337.5" src="https://www.youtube.com/embed/5Kr04SkX2Qk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="theTechTalk #5: Scaling API with Laravel (Nuruzzaman Milon)" loading="lazy" width="600" height="337.5" src="https://www.youtube.com/embed/5Kr04SkX2Qk" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Here are the gist of my talk and various references on how to build and maintain a suntainable API in Laravel.
 
